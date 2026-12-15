@@ -1,0 +1,110 @@
+{
+  "dataset_id": "sukantowong2022-chlor-alkali-membrane-cell",
+  "title": "Parameters optimization in Chlor-Alkali ion-exchange membrane electrolysis process with artificial neural network \u2014 deposited CSVs",
+  "citation": "Sukantowong, K. (2022). Parameters optimization in Chlor-Alkali ion-exchange membrane electrolysis process with artificial neural network. Chulalongkorn University Theses and Dissertations (Chula ETD). https://doi.org/10.58837/chula.the.2022.52",
+  "source_repo": "https://github.com/MACHINE11051/Thesis-ANN-Chlor-Alkali-Kittapas-Sukantowong",
+  "licence": "No SPDX licence file in the GitHub deposit; thesis Copyright Chulalongkorn University; author-linked public research deposit. Academic citation required; not redistributed as Arvand plant data.",
+  "download_utc": "2026-12-15T06:53:11.106991+00:00",
+  "features": {
+    "DOL": "days on line (membrane ageing proxy)",
+    "CD": "current density (kA/m^2)",
+    "FI3312A": "feed brine flow (m3/h tag)",
+    "FI3312B": "feed caustic flow (m3/h tag)",
+    "TI3302A": "cell temperature A (degC)",
+    "TI3302B": "cell temperature B (degC)",
+    "CV": "cell voltage (V) \u2014 response / energy-intensity soft-sensor target"
+  },
+  "groups": {
+    "GA": "pre-turnaround bias-reduced group A",
+    "GB": "pre-turnaround bias-reduced group B",
+    "GC": "pre-turnaround bias-reduced group C",
+    "GD": "post-turnaround bias-reduced group D (external)",
+    "GE": "post-turnaround bias-reduced group E (external)"
+  },
+  "files": [
+    {
+      "file": "GA_predictor.csv",
+      "url": "https://raw.githubusercontent.com/MACHINE11051/Thesis-ANN-Chlor-Alkali-Kittapas-Sukantowong/main/GA_predictor.csv",
+      "bytes": 49655,
+      "sha256": "8d4dab3ee1317296b3e28a919be4c5185debdb1777653a45b15b6c5f6b3f327c",
+      "local_path": "data/raw/sukantowong2022/GA_predictor.csv"
+    },
+    {
+      "file": "GA_response.csv",
+      "url": "https://raw.githubusercontent.com/MACHINE11051/Thesis-ANN-Chlor-Alkali-Kittapas-Sukantowong/main/GA_response.csv",
+      "bytes": 8307,
+      "sha256": "6dbf7eedd091b02966c7e66748bab4b46d89b5b5e021155adfe051484fbbd693",
+      "local_path": "data/raw/sukantowong2022/GA_response.csv"
+    },
+    {
+      "file": "GB_predictor.csv",
+      "url": "https://raw.githubusercontent.com/MACHINE11051/Thesis-ANN-Chlor-Alkali-Kittapas-Sukantowong/main/GB_predictor.csv",
+      "bytes": 50057,
+      "sha256": "27bcd1fb87054ba63616fff6cf1203d611494fe78528ad1df8227d1a934b8625",
+      "local_path": "data/raw/sukantowong2022/GB_predictor.csv"
+    },
+    {
+      "file": "GB_response.csv",
+      "url": "https://raw.githubusercontent.com/MACHINE11051/Thesis-ANN-Chlor-Alkali-Kittapas-Sukantowong/main/GB_response.csv",
+      "bytes": 8307,
+      "sha256": "61fb8ef5a265ff8752a52eea361bd46bea30f8de9565779e294fa152ea2c534b",
+      "local_path": "data/raw/sukantowong2022/GB_response.csv"
+    },
+    {
+      "file": "GC_predictor.csv",
+      "url": "https://raw.githubusercontent.com/MACHINE11051/Thesis-ANN-Chlor-Alkali-Kittapas-Sukantowong/main/GC_predictor.csv",
+      "bytes": 51039,
+      "sha256": "1ce5ecc0235b33d6452f5168fcb2958ebe41779ca0f39d793b907ef046c76296",
+      "local_path": "data/raw/sukantowong2022/GC_predictor.csv"
+    },
+    {
+      "file": "GC_response.csv",
+      "url": "https://raw.githubusercontent.com/MACHINE11051/Thesis-ANN-Chlor-Alkali-Kittapas-Sukantowong/main/GC_response.csv",
+      "bytes": 8307,
+      "sha256": "524dd34d3811c0a39e1ec9430260fd3bb2ad71acba32ed88ca7481c62215ad35",
+      "local_path": "data/raw/sukantowong2022/GC_response.csv"
+    },
+    {
+      "file": "GD_predictor.csv",
+      "url": "https://raw.githubusercontent.com/MACHINE11051/Thesis-ANN-Chlor-Alkali-Kittapas-Sukantowong/main/GD_predictor.csv",
+      "bytes": 51039,
+      "sha256": "c17b487464791733b966ef1add6dc9e2a0be4412eeb649d3b154156932836684",
+      "local_path": "data/raw/sukantowong2022/GD_predictor.csv"
+    },
+    {
+      "file": "GD_response.csv",
+      "url": "https://raw.githubusercontent.com/MACHINE11051/Thesis-ANN-Chlor-Alkali-Kittapas-Sukantowong/main/GD_response.csv",
+      "bytes": 8307,
+      "sha256": "e933440d0b45d447c19f138399e93d765fc7a64c18c496bde97342d13d7fc765",
+      "local_path": "data/raw/sukantowong2022/GD_response.csv"
+    },
+    {
+      "file": "GE_predictor.csv",
+      "url": "https://raw.githubusercontent.com/MACHINE11051/Thesis-ANN-Chlor-Alkali-Kittapas-Sukantowong/main/GE_predictor.csv",
+      "bytes": 51039,
+      "sha256": "62e2a211b694d20b1895080f7a8e3143d869683197ec83dde273594902715729",
+      "local_path": "data/raw/sukantowong2022/GE_predictor.csv"
+    },
+    {
+      "file": "GE_response.csv",
+      "url": "https://raw.githubusercontent.com/MACHINE11051/Thesis-ANN-Chlor-Alkali-Kittapas-Sukantowong/main/GE_response.csv",
+      "bytes": 8307,
+      "sha256": "b7dd62c2f5f71aafc14cd717a8bac1458e1eb50e0210608c46c64d11b360a83c",
+      "local_path": "data/raw/sukantowong2022/GE_response.csv"
+    },
+    {
+      "file": "AA_CD_FB_HD_T.csv",
+      "url": "https://raw.githubusercontent.com/MACHINE11051/Thesis-ANN-Chlor-Alkali-Kittapas-Sukantowong/main/AA_CD_FB_HD_T.csv",
+      "bytes": 99653,
+      "sha256": "d9a61e4da64ce2745ebdbf06c79e255f4b7f8e1bd2d3bb6342048728fd3494ca",
+      "local_path": "data/raw/sukantowong2022/AA_CD_FB_HD_T.csv"
+    },
+    {
+      "file": "AA_response.csv",
+      "url": "https://raw.githubusercontent.com/MACHINE11051/Thesis-ANN-Chlor-Alkali-Kittapas-Sukantowong/main/AA_response.csv",
+      "bytes": 24911,
+      "sha256": "d1c89fe11b8f7721e818dd8fe1747d48812fcc95a9faf235dd30e664b9cad891",
+      "local_path": "data/raw/sukantowong2022/AA_response.csv"
+    }
+  ]
+}
