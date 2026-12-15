@@ -1,0 +1,338 @@
+{
+  "product": "chlor-alkali",
+  "repo": "inno-Khalij-Arvand-ChlorAlkali-PVC-Digital-Twin-System-",
+  "maturity_level": 5,
+  "maturity_statement": "Maturity level 5 \u2014 validated prototype for chlor-alkali membrane-cell voltage / energy-intensity soft-sensing on real public plant tables (Sukantowong 2022 Chula ETD deposit), with held-out conformal calibration and external post-turnaround groups GD+GE, plus leave-one-group-out. Not Arvand plant deployment; not closed-loop electrolysis control; PVC autoclave fouling not claimed from this public dataset.",
+  "run_utc": "2026-12-15T06:57:08.627544+00:00",
+  "dataset": {
+    "id": "sukantowong2022-chlor-alkali-membrane-cell",
+    "citation_doi": "10.58837/chula.the.2022.52",
+    "source_repo": "https://github.com/MACHINE11051/Thesis-ANN-Chlor-Alkali-Kittapas-Sukantowong",
+    "manifest": "data/dataset_manifest.json",
+    "licence_note": "No SPDX licence file in the GitHub deposit; thesis Copyright Chulalongkorn University; author-linked public research deposit. Academic citation required; not redistributed as Arvand plant data.",
+    "kappa_sec_proxy": {
+      "value": 780.0,
+      "definition": "SEC_proxy = kappa * CV; CE/\u03b7 not available in public tables"
+    }
+  },
+  "protocol": {
+    "train_groups": [
+      "GA",
+      "GB"
+    ],
+    "calibration_group": "GC",
+    "external_groups": [
+      "GD",
+      "GE"
+    ],
+    "features": [
+      "DOL",
+      "CD",
+      "FI3312A",
+      "FI3312B",
+      "TI3302A",
+      "TI3302B"
+    ],
+    "target": "CV",
+    "nominal_conformal_coverage": 0.9,
+    "n_train": 2372,
+    "n_calibration": 1186,
+    "n_external": 2372
+  },
+  "baselines_and_models": [
+    {
+      "model": "mean",
+      "calibration": {
+        "n": 1186,
+        "conformal_q_naive_GC_V": 0.2299106239460369,
+        "conformal_q_pooled_LOGO_preTA_V": 0.252744519392917,
+        "conformal_q_V": 0.252744519392917,
+        "nominal_coverage": 0.9,
+        "calibration_mae_V": 0.11312732014025356
+      },
+      "external": {
+        "n": 2372,
+        "mae_V": 0.14695259548583942,
+        "rmse_V": 0.18651264848677432,
+        "mape_pct": 5.285092843235271,
+        "r2": -1.6047473517906923,
+        "mae_SEC_proxy_kwh_per_tonne": 114.62302447895475,
+        "rmse_SEC_proxy_kwh_per_tonne": 145.47986581968397,
+        "empirical_coverage": 0.7175379426644182,
+        "empirical_coverage_naive_GC": 0.6357504215851602,
+        "mean_interval_width_V": 0.505489038785834,
+        "median_interval_width_V": 0.505489038785834
+      }
+    },
+    {
+      "model": "linear",
+      "calibration": {
+        "n": 1186,
+        "conformal_q_naive_GC_V": 0.016677099956412977,
+        "conformal_q_pooled_LOGO_preTA_V": 0.01433995293519752,
+        "conformal_q_V": 0.016677099956412977,
+        "nominal_coverage": 0.9,
+        "calibration_mae_V": 0.009349903496823356
+      },
+      "external": {
+        "n": 2372,
+        "mae_V": 0.16901624166140522,
+        "rmse_V": 0.17288456174618913,
+        "mape_pct": 5.866077030006316,
+        "r2": -1.2380070672015395,
+        "mae_SEC_proxy_kwh_per_tonne": 131.83266849589606,
+        "rmse_SEC_proxy_kwh_per_tonne": 134.84995816202752,
+        "empirical_coverage": 0.0,
+        "empirical_coverage_naive_GC": 0.0,
+        "mean_interval_width_V": 0.033354199912825955,
+        "median_interval_width_V": 0.033354199912825955
+      }
+    },
+    {
+      "model": "ridge",
+      "calibration": {
+        "n": 1186,
+        "conformal_q_naive_GC_V": 0.016791528038572867,
+        "conformal_q_pooled_LOGO_preTA_V": 0.014610861158847577,
+        "conformal_q_V": 0.016791528038572867,
+        "nominal_coverage": 0.9,
+        "calibration_mae_V": 0.009363754185811217
+      },
+      "external": {
+        "n": 2372,
+        "mae_V": 0.16912374092522242,
+        "rmse_V": 0.17297640503340023,
+        "mape_pct": 5.869669925447736,
+        "r2": -1.2403855389510205,
+        "mae_SEC_proxy_kwh_per_tonne": 131.9165179216735,
+        "rmse_SEC_proxy_kwh_per_tonne": 134.92159592605216,
+        "empirical_coverage": 0.0,
+        "empirical_coverage_naive_GC": 0.0,
+        "mean_interval_width_V": 0.033583056077145734,
+        "median_interval_width_V": 0.033583056077145734
+      }
+    },
+    {
+      "model": "gbr",
+      "calibration": {
+        "n": 1186,
+        "conformal_q_naive_GC_V": 0.03251301779574778,
+        "conformal_q_pooled_LOGO_preTA_V": 0.03230551232423595,
+        "conformal_q_V": 0.03251301779574778,
+        "nominal_coverage": 0.9,
+        "calibration_mae_V": 0.017286329166557667
+      },
+      "external": {
+        "n": 2372,
+        "mae_V": 0.08170522655814819,
+        "rmse_V": 0.08787491180348754,
+        "mape_pct": 2.818876563423085,
+        "r2": 0.42179900966348005,
+        "mae_SEC_proxy_kwh_per_tonne": 63.73007671535559,
+        "rmse_SEC_proxy_kwh_per_tonne": 68.54243120672028,
+        "empirical_coverage": 0.081787521079258,
+        "empirical_coverage_naive_GC": 0.081787521079258,
+        "mean_interval_width_V": 0.06502603559149556,
+        "median_interval_width_V": 0.06502603559149556
+      }
+    },
+    {
+      "model": "hgb",
+      "calibration": {
+        "n": 1186,
+        "conformal_q_naive_GC_V": 0.025168816303332342,
+        "conformal_q_pooled_LOGO_preTA_V": 0.0315130820530487,
+        "conformal_q_V": 0.0315130820530487,
+        "nominal_coverage": 0.9,
+        "calibration_mae_V": 0.015387326158023093
+      },
+      "external": {
+        "n": 2372,
+        "mae_V": 0.08150555412391709,
+        "rmse_V": 0.08778332675798378,
+        "mape_pct": 2.810670737657174,
+        "r2": 0.42300360760286104,
+        "mae_SEC_proxy_kwh_per_tonne": 63.574332216655336,
+        "rmse_SEC_proxy_kwh_per_tonne": 68.47099487122735,
+        "empirical_coverage": 0.09232715008431704,
+        "empirical_coverage_naive_GC": 0.05691399662731872,
+        "mean_interval_width_V": 0.0630261641060974,
+        "median_interval_width_V": 0.0630261641060974
+      }
+    }
+  ],
+  "primary_model": "hgb",
+  "primary_external": {
+    "n": 2372,
+    "mae_V": 0.08150555412391709,
+    "rmse_V": 0.08778332675798378,
+    "mape_pct": 2.810670737657174,
+    "r2": 0.42300360760286104,
+    "mae_SEC_proxy_kwh_per_tonne": 63.574332216655336,
+    "rmse_SEC_proxy_kwh_per_tonne": 68.47099487122735,
+    "empirical_coverage": 0.09232715008431704,
+    "empirical_coverage_naive_GC": 0.05691399662731872,
+    "mean_interval_width_V": 0.0630261641060974,
+    "median_interval_width_V": 0.0630261641060974
+  },
+  "leave_one_group_out": {
+    "folds": [
+      {
+        "held_out_group": "GA",
+        "train_groups": [
+          "GB",
+          "GC",
+          "GD",
+          "GE"
+        ],
+        "n": 1186,
+        "mae_V": 0.021835829604224057,
+        "rmse_V": 0.025489513767610168,
+        "mape_pct": 0.7188720665316825,
+        "r2": 0.8983567509109559,
+        "mae_SEC_proxy_kwh_per_tonne": 17.031947091294764,
+        "rmse_SEC_proxy_kwh_per_tonne": 19.881820738735932,
+        "conformal_q_V": 0.009247209462506678,
+        "empirical_coverage": 0.2723440134907251
+      },
+      {
+        "held_out_group": "GB",
+        "train_groups": [
+          "GA",
+          "GC",
+          "GD",
+          "GE"
+        ],
+        "n": 1186,
+        "mae_V": 0.004177696120930012,
+        "rmse_V": 0.005717026266789155,
+        "mape_pct": 0.14156287591150435,
+        "r2": 0.9985539651696964,
+        "mae_SEC_proxy_kwh_per_tonne": 3.2586029743254095,
+        "rmse_SEC_proxy_kwh_per_tonne": 4.459280488095541,
+        "conformal_q_V": 0.008764333551442682,
+        "empirical_coverage": 0.9173693086003373
+      },
+      {
+        "held_out_group": "GC",
+        "train_groups": [
+          "GA",
+          "GB",
+          "GD",
+          "GE"
+        ],
+        "n": 1186,
+        "mae_V": 0.030579937247995542,
+        "rmse_V": 0.03419479126433531,
+        "mape_pct": 1.033005831810545,
+        "r2": 0.9309368389296961,
+        "mae_SEC_proxy_kwh_per_tonne": 23.85235105343652,
+        "rmse_SEC_proxy_kwh_per_tonne": 26.671937186181545,
+        "conformal_q_V": 0.011940648555077704,
+        "empirical_coverage": 0.11045531197301856
+      },
+      {
+        "held_out_group": "GD",
+        "train_groups": [
+          "GA",
+          "GB",
+          "GC",
+          "GE"
+        ],
+        "n": 1186,
+        "mae_V": 0.04117994788644213,
+        "rmse_V": 0.04839434404371992,
+        "mape_pct": 1.4412846958578303,
+        "r2": 0.8413261791490035,
+        "mae_SEC_proxy_kwh_per_tonne": 32.12035935142486,
+        "rmse_SEC_proxy_kwh_per_tonne": 37.74758835410154,
+        "conformal_q_V": 0.010846376121083523,
+        "empirical_coverage": 0.15767284991568298
+      },
+      {
+        "held_out_group": "GE",
+        "train_groups": [
+          "GA",
+          "GB",
+          "GC",
+          "GD"
+        ],
+        "n": 1186,
+        "mae_V": 0.03774978009497852,
+        "rmse_V": 0.040197796290299403,
+        "mape_pct": 1.3076203037458591,
+        "r2": 0.8615301147056992,
+        "mae_SEC_proxy_kwh_per_tonne": 29.44482847408325,
+        "rmse_SEC_proxy_kwh_per_tonne": 31.354281106433536,
+        "conformal_q_V": 0.05507466536711636,
+        "empirical_coverage": 0.8946037099494097
+      }
+    ],
+    "macro_mae_V": 0.027104638190914056,
+    "macro_mae_std_V": 0.013243233059358503,
+    "macro_coverage": 0.4704890387858347
+  },
+  "post_turnaround_transfer": {
+    "train_groups": [
+      "GA",
+      "GB",
+      "GC"
+    ],
+    "GD": {
+      "n": 1186,
+      "mae_V": 0.08662432875908656,
+      "rmse_V": 0.09370194744079527,
+      "mape_pct": 2.99821459069704,
+      "r2": 0.40514201107243053,
+      "mae_SEC_proxy_kwh_per_tonne": 67.56697643208751,
+      "rmse_SEC_proxy_kwh_per_tonne": 73.0875190038203
+    },
+    "GE": {
+      "n": 1186,
+      "mae_V": 0.12765814889595753,
+      "rmse_V": 0.12967531051275194,
+      "mape_pct": 4.403729628821019,
+      "r2": -0.4410048272172944,
+      "mae_SEC_proxy_kwh_per_tonne": 99.57335613884688,
+      "rmse_SEC_proxy_kwh_per_tonne": 101.14674219994652
+    },
+    "within_post_TA_GD_to_GE": {
+      "n": 1186,
+      "mae_V": 0.03382376165795856,
+      "rmse_V": 0.036880808612380966,
+      "mape_pct": 1.1684645190499376,
+      "r2": 0.8834394169250279,
+      "mae_SEC_proxy_kwh_per_tonne": 26.382534093207678,
+      "rmse_SEC_proxy_kwh_per_tonne": 28.767030717657153,
+      "conformal_q_V": 0.0455619678072936,
+      "empirical_coverage": 0.806070826306914,
+      "nominal_coverage": 0.9
+    },
+    "frozen_preTA_on_GE": {
+      "n": 1186,
+      "mae_V": 0.12765814889595753,
+      "rmse_V": 0.12967531051275194,
+      "mape_pct": 4.403729628821019,
+      "r2": -0.4410048272172944,
+      "mae_SEC_proxy_kwh_per_tonne": 99.57335613884688,
+      "rmse_SEC_proxy_kwh_per_tonne": 101.14674219994652,
+      "conformal_q_V": 0.0017078314495519997,
+      "empirical_coverage": 0.0,
+      "nominal_coverage": 0.9,
+      "note": "Illustrates undercoverage when conformal is not regime-updated."
+    }
+  },
+  "figures": [
+    "results/figures/fig1_parity_external.png",
+    "results/figures/fig2_baselines.png",
+    "results/figures/fig3_residuals_vs_dol.png",
+    "results/figures/fig4_sec_proxy.png"
+  ],
+  "limits": [
+    "Public deposit covers membrane-cell voltage, not Arvand DCS or PVC autoclave fouling.",
+    "SEC is a Faraday-style proxy from CV; current efficiency is unavailable.",
+    "No SPDX licence on the GitHub deposit; thesis copyright remains with Chulalongkorn University.",
+    "Conformal coverage is approximate under post-turnaround distribution shift.",
+    "Results do not authorise closed-loop cell control or membrane replacement decisions."
+  ]
+}

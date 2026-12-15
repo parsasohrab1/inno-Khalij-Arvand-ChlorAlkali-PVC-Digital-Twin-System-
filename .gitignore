@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.pkl
+.DS_Store
+data/raw/
+# Keep manifest + results committed after a real run
+simulator/**/*.csv
+arvand_chain_health_data_10k.csv

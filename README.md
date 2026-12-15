@@ -1,3 +1,38 @@
+# Chlor-Alkali / PVC Digital Twin
+
+## Maturity level 5 evidence
+
+**Claim:** Maturity level 5 — validated prototype for chlor-alkali membrane-cell voltage / energy-intensity soft-sensing on **real public plant tables** (Sukantowong 2022 Chula ETD CSV deposit), with held-out conformal calibration, external post-turnaround groups **GD+GE**, leave-one-group-out, and regime-updated conformal recovery. **Not** Arvand plant deployment, **not** closed-loop electrolysis control, and **not** a PVC autoclave-fouling claim from this public dataset.
+
+### Dataset
+| Field | Value |
+|---|---|
+| Source | https://github.com/MACHINE11051/Thesis-ANN-Chlor-Alkali-Kittapas-Sukantowong |
+| Thesis / DOI | Sukantowong (2022), https://doi.org/10.58837/chula.the.2022.52 |
+| Licence | No SPDX in deposit; thesis Copyright Chulalongkorn University; author-linked public research CSVs — cite thesis; not Arvand data |
+| Download date (UTC) | see `data/dataset_manifest.json` |
+| Checksums | SHA-256 per file in `data/dataset_manifest.json` |
+| Target | Cell voltage `CV` (V); SEC proxy = 780 × CV (Faraday-style; η not in tables) |
+
+### How to reproduce (one command)
+```bash
+bash scripts/run_maturity5.sh
+```
+This installs requirements, downloads the public CSVs, writes `results/results.json` + `results/figures/`, and runs `tests/test_validation.py`.
+
+### Headline results (from `results/results.json`)
+- **Primary model (HistGradientBoosting)** on external GD+GE: MAE **0.0815 V**, RMSE **0.0878 V**, MAPE **2.81%**, R² **0.42** (n=2372). Beats mean baseline MAE 0.147 V.
+- **Leave-one-group-out** macro MAE **0.0271 V**.
+- **Frozen pre-TA conformal** undercovers post-TA (empirical coverage ≪ 90%) — reported honestly.
+- **Regime-updated** GD→GE conformal: MAE **0.0338 V**, empirical coverage **0.806** at nominal 90%.
+
+### Limits
+- Public deposit = membrane-cell voltage soft sensor only; PVC fouling / chain MILP optimizer remain design/demo code paths.
+- SEC is a voltage-proportional proxy, not metered plant specific energy.
+- No SPDX licence on the GitHub deposit — academic citation required.
+
+---
+
 inno-Khalij-Arvand-ChlorAlkali-PVC-Digital-Twin-System-
 ## Intelligent System for Health Monitoring of Chlor-Alkali Electrolysis Cells, Prediction of PVC Polymerization Reactor Fouling, and Real-Time Energy Optimization of the EDC-VCM-PVC Chain — Proprietary Product of Arvand Petrochemical Company
 
